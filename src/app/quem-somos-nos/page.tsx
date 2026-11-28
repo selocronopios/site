@@ -16,7 +16,7 @@ interface Membro {
 export const metadata: Metadata = {
   title: 'Quem Somos — Grupo de Pesquisa História Intelectual (UFMG)',
   description:
-    'Conheça a coordenação e os pesquisadores do Grupo de Pesquisa “História Intelectual: práticas, narrativas e circulação de ideias” (UFMG/CNPq).',
+    'Conheça a coordenação, as pesquisadoras e os pesquisadores do Grupo de Pesquisa “História Intelectual: práticas, narrativas e circulação de ideias” (UFMG/CNPq).',
   alternates: {
     canonical: '/quem-somos-nos',
   },
@@ -53,18 +53,18 @@ const membros: Membro[] = [
     cargoCoordenacao: 'Vice-Coordenação do Grupo',
   },
   {
+    nome: 'Ana Paula de Freitas Ribeiro',
+    funcao: 'Graduanda em História',
+    titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
+    lattes: 'https://lattes.cnpq.br/4622200187833185',
+    foto: '/membros/AnaRibeiro.webp',
+  },
+  {
     nome: 'André Luis Martins Amaral',
     funcao: 'Mestrando em História',
     titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
     lattes: 'https://lattes.cnpq.br/9510133332400585',
     foto: '/membros/AndreAmaral.webp',
-  },
-  {
-    nome: 'Carolina Costa',
-    funcao: 'Graduanda em História',
-    titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
-    lattes: 'https://lattes.cnpq.br/2624304363116889',
-    foto: '/membros/CarolinaCosta.webp',
   },
   {
     nome: 'Carolina Pedro Soares',
@@ -179,6 +179,13 @@ const membros: Membro[] = [
     foto: '/membros/PaulianeBraga.webp',
   },
   {
+    nome: 'Pedro Lucas de Paula Oliveira Cardoso',
+    funcao: 'Mestrando em História',
+    titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
+    lattes: 'https://lattes.cnpq.br/3452503780037018',
+    foto: '/membros/PedroCardoso.webp',
+  },
+  {
     nome: 'Taciana Almeida Garrido de Resende',
     funcao: 'Doutora em História',
     titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
@@ -191,6 +198,13 @@ const membros: Membro[] = [
     titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
     lattes: 'https://lattes.cnpq.br/1537876901491256',
     foto: '/membros/VitorPereira.webp',
+  },
+  {
+    nome: 'Stefane Costa',
+    funcao: 'Graduanda em História',
+    titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
+    lattes: 'https://lattes.cnpq.br/9478845823072762',
+    foto: '/membros/StefaneCosta.webp',
   },
 ];
 
@@ -273,9 +287,9 @@ export default function QuemSomos() {
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed break-words">
               Sediado no Departamento de História da Universidade Federal de
               Minas Gerais (UFMG) e certificado pelo CNPq, o grupo reúne
-              docentes, doutores, pós-graduandos e graduandos dedicados à
-              pesquisa e à extensão universitária no campo da História
-              Intelectual.
+              docentes, doutoras, doutores, pós-graduandas, pós-graduandos,
+              graduandas e graduandos dedicados à pesquisa e à extensão
+              universitária no campo da História Intelectual.
             </p>
           </header>
 

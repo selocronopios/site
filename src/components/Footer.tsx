@@ -55,10 +55,25 @@ export default function Footer() {
               className="h-12 w-auto object-contain"
             />
           </Link>
+          <Link
+            href="https://historia.fafich.ufmg.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Programa de Pós-Graduação em História UFMG (abre em nova aba)"
+            className="shrink-0"
+          >
+            <Image
+              src="/programa-de-pos-graduacao-em-historia.webp"
+              alt="Logo Programa de Pós-Graduação em História UFMG"
+              width={180}
+              height={60}
+              className="h-12 w-auto object-contain"
+            />
+          </Link>
           <div className="hidden sm:block h-8 w-px bg-gray-200" />
           <p className="text-xs text-gray-500 leading-snug max-w-[230px]">
-            Departamento de História · Universidade Federal de Minas Gerais
-            (UFMG)
+            Programa de Pós-Graduação em História · Universidade Federal de
+            Minas Gerais (UFMG)
           </p>
         </div>
 

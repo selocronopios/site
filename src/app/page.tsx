@@ -160,7 +160,7 @@ export default function Home() {
           <section className="rounded-2xl border border-primary/20 bg-white p-6 sm:p-10 lg:p-12 shadow-sm">
             <div className="max-w-4xl mx-auto text-center space-y-5">
               <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-                <span>Departamento de História · PPGH / UFMG</span>
+                <span>Programa de Pós-Graduação em História · PPGH / UFMG</span>
                 <span aria-hidden="true">•</span>
                 <span>CNPq &amp; CENEX</span>
               </div>
@@ -179,8 +179,8 @@ export default function Home() {
 
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed text-justify sm:text-center">
                 A iniciativa integra e articula dois grupos vinculados ao
-                Departamento de História e ao Programa de Pós-Graduação em
-                História da Universidade Federal de Minas Gerais: o{' '}
+                Programa de Pós-Graduação em História da Universidade Federal de
+                Minas Gerais: o{' '}
                 <strong className="font-semibold text-gray-800">
                   Grupo de Pesquisa “História Intelectual: práticas, narrativas
                   e circulação de ideias” (CNPq)
@@ -199,7 +199,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary transition-colors"
                 >
                   <FaUsers aria-hidden="true" />
-                  <span>Conheça os Pesquisadores</span>
+                  <span>Conheça as Pesquisadoras e os Pesquisadores</span>
                 </Link>
               </div>
             </div>
@@ -230,20 +230,20 @@ export default function Home() {
                   Criado em 2020, o grupo tem contribuído de forma sistemática
                   para o fortalecimento e a disseminação das investigações na
                   área, bem como para a construção de caminhos que ampliem os
-                  debates sobre o tema por meio do diálogo com pesquisadores em
-                  âmbitos nacional e internacional.
+                  debates sobre o tema por meio do diálogo com pesquisadoras e
+                  pesquisadores em âmbitos nacional e internacional.
                 </p>
 
                 <p>
-                  A equipe congrega profissionais, docentes e discentes
-                  interessados em refletir, sob uma perspectiva
-                  interdisciplinar, acerca da História Intelectual em suas
-                  múltiplas abordagens, renovando as interpretações no campo da
-                  história das ideias políticas. Além das pesquisas, o grupo
-                  organiza seminários nacionais e internacionais, editais para
-                  apresentação de trabalhos, conferências e exposições,
-                  consolidando-se como espaço de suporte tanto às investigações
-                  na área quanto à formação de novos pesquisadores.
+                  A equipe congrega profissionais, docentes e discentes com
+                  interesse em refletir, sob uma perspectiva interdisciplinar,
+                  acerca da História Intelectual em suas múltiplas abordagens,
+                  renovando as interpretações no campo da história das ideias
+                  políticas. Além das pesquisas, o grupo organiza seminários
+                  nacionais e internacionais, editais para apresentação de
+                  trabalhos, conferências e exposições, consolidando-se como
+                  espaço de suporte tanto às investigações na área quanto à
+                  formação de novas pesquisadoras e pesquisadores.
                 </p>
               </div>
 
@@ -318,10 +318,10 @@ export default function Home() {
                     divulgação científica
                   </strong>
                   . Atuando na interface entre universidade e sociedade, o grupo
-                  reúne pesquisadores, estudantes de graduação e pós-graduação
-                  (inclusive egressos) da UFMG e participantes externos para
-                  dialogar com escolas, associações culturais e movimentos
-                  sociais.
+                  reúne equipes de pesquisa, estudantes de graduação e
+                  pós-graduação (inclusive egressas e egressos) da UFMG e
+                  participantes externos para dialogar com escolas, associações
+                  culturais e movimentos sociais.
                 </p>
               </div>
 
@@ -337,7 +337,7 @@ export default function Home() {
                     </h3>
                     <p className="text-sm text-gray-600 leading-relaxed">
                       Publicação de e-books acadêmicos gratuitos em acesso
-                      aberto, funcionando como instrumento ágil de difusão da
+                      aberto, funcionando como instrumento de difusão da
                       produção científica da área.
                     </p>
                   </div>

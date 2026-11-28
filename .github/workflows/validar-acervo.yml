@@ -1,0 +1,54 @@
+name: Validar Acervo de Livros
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**' # Ajuste para a pasta onde os livros são salvos (ex: src/content/** ou data/**)
+      - 'public/**' # Capas e PDFs enviados pelo CMS
+      - '__tests__/acervo.test.ts'
+      - 'src/lib/acervo.ts'
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'public/**'
+      - '__tests__/acervo.test.ts'
+      - 'src/lib/acervo.ts'
+
+jobs:
+  validar-livros:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Verificar se houve adição de livro
+        id: check_added
+        run: |
+          # Verifica se algum arquivo novo (A) foi adicionado na pasta do acervo
+          NOVOS_ARQUIVOS=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/**' 'src/content/ebooks/**' 'data/**')
+          if [ -n "$NOVOS_ARQUIVOS" ]; then
+            echo "added=true" >> "$GITHUB_OUTPUT"
+            echo "Novos arquivos detectados:"
+            echo "$NOVOS_ARQUIVOS"
+          else
+            echo "added=false" >> "$GITHUB_OUTPUT"
+            echo "Nenhum livro novo adicionado neste commit."
+          fi
+
+      - name: Configurar Node.js
+        if: steps.check_added.outputs.added == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        if: steps.check_added.outputs.added == 'true'
+        run: npm ci
+
+      - name: Rodar validação do acervo
+        if: steps.check_added.outputs.added == 'true'
+        run: npm test

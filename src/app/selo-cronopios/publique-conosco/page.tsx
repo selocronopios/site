@@ -162,7 +162,7 @@ export default function Publique() {
     switch (name) {
       case 'autores':
         return trimmed.length === 0
-          ? 'Informe o(s) autor(es) ou organizador(es).'
+          ? 'Informe o nome completo da autoria ou organização da obra.'
           : undefined;
       case 'afiliacao':
         return trimmed.length === 0
@@ -582,325 +582,336 @@ export default function Publique() {
 
         {/* Formulário de Submissão (exibido apenas dentro da janela) */}
         {statusJanela !== null && statusJanela.aberto && (
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="flex flex-col gap-5 bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-primary/10"
-          >
-            <div className="border-b border-gray-100 pb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h2 className="heading-h2 text-primary">Dados da proposta</h2>
-                <p className="text-xs sm:text-sm text-textSuave mt-1">
-                  Todos os campos abaixo são obrigatórios para a submissão.
-                </p>
-              </div>
-              {statusJanela.janelaAtual && (
-                <span className="text-xs bg-selectionLight text-primary font-medium px-3 py-1 rounded-full">
-                  Chamada aberta ({statusJanela.janelaAtual})
-                </span>
-              )}
+          <>
+            <div className="rounded-xl border border-primary/25 bg-primary/5 p-4 sm:p-5 text-sm text-gray-800 leading-relaxed">
+              <p className="font-semibold text-primary mb-1">
+                Atenção às regras de submissão
+              </p>
+              <p>
+                O envio dos originais ocorrerá exclusivamente pelo formulário
+                disponível nesta página. Manuscritos enviados por outros meios
+                (como e-mail) ou fora da formatação exigida não serão aceitos.
+              </p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="autores" className="text-sm font-medium">
-                  Autor(es) / Organizador(es){' '}
-                  <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="autores"
-                  name="autores"
-                  value={formData.autores}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.autores)}
-                  placeholder="Nome completo do(s) autor(es)"
-                  className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
-                    errors.autores
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:border-primary focus:ring-primary'
-                  }`}
-                  required
-                />
-                {errors.autores && (
-                  <p className="text-red-600 text-xs">{errors.autores}</p>
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-col gap-5 bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-primary/10"
+            >
+              <div className="border-b border-gray-100 pb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="heading-h2 text-primary">Dados da proposta</h2>
+                  <p className="text-xs sm:text-sm text-textSuave mt-1">
+                    Todos os campos abaixo são obrigatórios para a submissão.
+                  </p>
+                </div>
+                {statusJanela.janelaAtual && (
+                  <span className="text-xs bg-selectionLight text-primary font-medium px-3 py-1 rounded-full">
+                    Chamada aberta ({statusJanela.janelaAtual})
+                  </span>
                 )}
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="afiliacao" className="text-sm font-medium">
-                  Afiliação institucional{' '}
-                  <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="afiliacao"
-                  name="afiliacao"
-                  value={formData.afiliacao}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.afiliacao)}
-                  placeholder="UFMG, UFOP, PUC-MG, etc."
-                  className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
-                    errors.afiliacao
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:border-primary focus:ring-primary'
-                  }`}
-                  required
-                />
-                {errors.afiliacao && (
-                  <p className="text-red-600 text-xs">{errors.afiliacao}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="title" className="text-sm font-medium">
-                  Título da obra <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="title"
-                  name="title"
-                  value={formData.title}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.title)}
-                  placeholder="Título e subtítulo da obra"
-                  className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
-                    errors.title
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:border-primary focus:ring-primary'
-                  }`}
-                  required
-                />
-                {errors.title && (
-                  <p className="text-red-600 text-xs">{errors.title}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="telefone" className="text-sm font-medium">
-                  Telefone / WhatsApp <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="telefone"
-                  name="telefone"
-                  type="tel"
-                  value={formData.telefone}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.telefone)}
-                  placeholder="(XX) XXXXX-XXXX"
-                  className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
-                    errors.telefone
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:border-primary focus:ring-primary'
-                  }`}
-                  required
-                />
-                {errors.telefone && (
-                  <p className="text-red-600 text-xs">{errors.telefone}</p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5 md:col-span-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  E-mail de contato <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.email)}
-                  placeholder="seuemail@instituicao.br"
-                  className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
-                    errors.email
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:border-primary focus:ring-primary'
-                  }`}
-                  required
-                />
-                {errors.email && (
-                  <p className="text-red-600 text-xs">{errors.email}</p>
-                )}
-              </div>
-
-              {/* Upload de Arquivo PDF */}
-              <div className="flex flex-col gap-1.5 md:col-span-2">
-                <label htmlFor="arquivo-word" className="text-sm font-medium">
-                  Original da obra (Word)<span className="text-red-500">*</span>
-                </label>
-
-                <input
-                  id="arquivo-word"
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                  onChange={handleFileChange}
-                  className="sr-only"
-                />
-
-                {!file ? (
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => fileInputRef.current?.click()}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        fileInputRef.current?.click();
-                      }
-                    }}
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setIsDragging(true);
-                    }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={handleDrop}
-                    className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition ${
-                      isDragging
-                        ? 'border-primary bg-selectionLight/60'
-                        : errors.file
-                          ? 'border-red-400 bg-red-50/30 hover:border-red-500'
-                          : 'border-gray-300 hover:border-primary hover:bg-background/60'
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="autores" className="text-sm font-medium">
+                    Autoria / Organização{' '}
+                    <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="autores"
+                    name="autores"
+                    value={formData.autores}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(errors.autores)}
+                    placeholder="Nome(s) completo(s) — ex.: Maria Silva; João Souza (org.)"
+                    className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
+                      errors.autores
+                        ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+                        : 'border-gray-300 focus:border-primary focus:ring-primary'
                     }`}
-                  >
-                    <Upload className="w-7 h-7 text-primary mx-auto mb-2" />
-                    <p className="text-sm font-medium text-text">
-                      Clique para selecionar ou arraste o arquivo Word aqui
-                    </p>
-                    <p className="text-xs text-textSuave mt-1">
-                      Formato aceito: exclusivamente .doc ou .docx
-                    </p>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between gap-3 border border-primary/30 bg-selectionLight/40 rounded-xl px-4 py-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <FileText className="w-5 h-5 text-primary shrink-0" />
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-text truncate">
-                          {file.name}
-                        </p>
-                        <p className="text-xs text-textSuave">
-                          {(file.size / (1024 * 1024)).toFixed(2)} MB · Word
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={removeFile}
-                      aria-label="Remover arquivo selecionado"
-                      className="p-1.5 text-textSuave hover:text-red-600 rounded-lg hover:bg-white transition shrink-0"
+                    required
+                  />
+                  {errors.autores && (
+                    <p className="text-red-600 text-xs">{errors.autores}</p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="afiliacao" className="text-sm font-medium">
+                    Afiliação institucional{' '}
+                    <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="afiliacao"
+                    name="afiliacao"
+                    value={formData.afiliacao}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(errors.afiliacao)}
+                    placeholder="UFMG, UFOP, PUC-MG, etc."
+                    className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
+                      errors.afiliacao
+                        ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+                        : 'border-gray-300 focus:border-primary focus:ring-primary'
+                    }`}
+                    required
+                  />
+                  {errors.afiliacao && (
+                    <p className="text-red-600 text-xs">{errors.afiliacao}</p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="title" className="text-sm font-medium">
+                    Título da obra <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="title"
+                    name="title"
+                    value={formData.title}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(errors.title)}
+                    placeholder="Título e subtítulo da obra"
+                    className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
+                      errors.title
+                        ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+                        : 'border-gray-300 focus:border-primary focus:ring-primary'
+                    }`}
+                    required
+                  />
+                  {errors.title && (
+                    <p className="text-red-600 text-xs">{errors.title}</p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="telefone" className="text-sm font-medium">
+                    Telefone / WhatsApp <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="telefone"
+                    name="telefone"
+                    type="tel"
+                    value={formData.telefone}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(errors.telefone)}
+                    placeholder="(XX) XXXXX-XXXX"
+                    className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
+                      errors.telefone
+                        ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+                        : 'border-gray-300 focus:border-primary focus:ring-primary'
+                    }`}
+                    required
+                  />
+                  {errors.telefone && (
+                    <p className="text-red-600 text-xs">{errors.telefone}</p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label htmlFor="email" className="text-sm font-medium">
+                    E-mail de contato <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(errors.email)}
+                    placeholder="seuemail@instituicao.br"
+                    className={`w-full border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition ${
+                      errors.email
+                        ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+                        : 'border-gray-300 focus:border-primary focus:ring-primary'
+                    }`}
+                    required
+                  />
+                  {errors.email && (
+                    <p className="text-red-600 text-xs">{errors.email}</p>
+                  )}
+                </div>
+
+                {/* Upload de Arquivo PDF */}
+                <div className="flex flex-col gap-1.5 md:col-span-2">
+                  <label htmlFor="arquivo-word" className="text-sm font-medium">
+                    Original da obra (Word)
+                    <span className="text-red-500">*</span>
+                  </label>
+
+                  <input
+                    id="arquivo-word"
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    onChange={handleFileChange}
+                    className="sr-only"
+                  />
+
+                  {!file ? (
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => fileInputRef.current?.click()}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          fileInputRef.current?.click();
+                        }
+                      }}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDragging(true);
+                      }}
+                      onDragLeave={() => setIsDragging(false)}
+                      onDrop={handleDrop}
+                      className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition ${
+                        isDragging
+                          ? 'border-primary bg-selectionLight/60'
+                          : errors.file
+                            ? 'border-red-400 bg-red-50/30 hover:border-red-500'
+                            : 'border-gray-300 hover:border-primary hover:bg-background/60'
+                      }`}
                     >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
+                      <Upload className="w-7 h-7 text-primary mx-auto mb-2" />
+                      <p className="text-sm font-medium text-text">
+                        Clique para selecionar ou arraste o arquivo Word aqui
+                      </p>
+                      <p className="text-xs text-textSuave mt-1">
+                        Formato aceito: exclusivamente .doc ou .docx
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between gap-3 border border-primary/30 bg-selectionLight/40 rounded-xl px-4 py-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <FileText className="w-5 h-5 text-primary shrink-0" />
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-text truncate">
+                            {file.name}
+                          </p>
+                          <p className="text-xs text-textSuave">
+                            {(file.size / (1024 * 1024)).toFixed(2)} MB · Word
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={removeFile}
+                        aria-label="Remover arquivo selecionado"
+                        className="p-1.5 text-textSuave hover:text-red-600 rounded-lg hover:bg-white transition shrink-0"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
 
-                {errors.file && (
-                  <p className="text-red-600 text-xs">{errors.file}</p>
-                )}
+                  {errors.file && (
+                    <p className="text-red-600 text-xs">{errors.file}</p>
+                  )}
+                </div>
               </div>
-            </div>
 
-            {/* Checkboxes de Declaração */}
-            <div className="flex flex-col gap-3 pt-2 border-t border-gray-100">
-              <label className="flex items-start gap-2.5 text-sm cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={aceito}
-                  onChange={(e) => setAceito(e.target.checked)}
-                  className="mt-0.5 accent-primary w-4 h-4 shrink-0"
-                />
-                <span>
-                  Li e estou de acordo com os{' '}
-                  <a
-                    href="/termos-uso"
-                    className="text-primary font-medium underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    termos de uso e política de direitos autorais
-                  </a>
-                  . <span className="text-red-500">*</span>
-                </span>
-              </label>
+              {/* Checkboxes de Declaração */}
+              <div className="flex flex-col gap-3 pt-2 border-t border-gray-100">
+                <label className="flex items-start gap-2.5 text-sm cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={aceito}
+                    onChange={(e) => setAceito(e.target.checked)}
+                    className="mt-0.5 accent-primary w-4 h-4 shrink-0"
+                  />
+                  <span>
+                    Li e estou de acordo com os{' '}
+                    <a
+                      href="/termos-uso"
+                      className="text-primary font-medium underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      termos de uso e política de direitos autorais
+                    </a>
+                    . <span className="text-red-500">*</span>
+                  </span>
+                </label>
 
-              <label className="flex items-start gap-2.5 text-sm cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={formatado}
-                  onChange={(e) => setFormatado(e.target.checked)}
-                  className="mt-0.5 accent-primary w-4 h-4 shrink-0"
-                />
-                <span>
-                  Formatei o arquivo conforme as{' '}
-                  <a
-                    href="/arquivos/DiretrizesEditoriais-2025-07-19.pdf"
-                    className="text-primary font-medium underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    diretrizes de publicação
-                  </a>
-                  . <span className="text-red-500">*</span>
-                </span>
-              </label>
-            </div>
-
-            {/* Captcha */}
-            <div className="pt-1 overflow-x-auto">
-              <HCaptcha
-                ref={captchaRef}
-                sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
-                reCaptchaCompat={false}
-                onVerify={(token) => setCaptchaToken(token)}
-                onExpire={() => setCaptchaToken(null)}
-                onError={() => setCaptchaToken(null)}
-              />
-            </div>
-
-            {/* Feedback de Status */}
-            {status && (
-              <div
-                role="alert"
-                className={`flex items-start gap-3 p-4 rounded-xl text-sm border ${
-                  status.type === 'success'
-                    ? 'bg-green-50 border-green-200 text-green-800'
-                    : 'bg-red-50 border-red-200 text-red-800'
-                }`}
-              >
-                {status.type === 'success' ? (
-                  <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                ) : (
-                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                )}
-                <p>{status.text}</p>
+                <label className="flex items-start gap-2.5 text-sm cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formatado}
+                    onChange={(e) => setFormatado(e.target.checked)}
+                    className="mt-0.5 accent-primary w-4 h-4 shrink-0"
+                  />
+                  <span>
+                    Formatei o arquivo conforme as{' '}
+                    <a
+                      href="/arquivos/DiretrizesEditoriais-2025-07-19.pdf"
+                      className="text-primary font-medium underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      diretrizes de publicação
+                    </a>
+                    . <span className="text-red-500">*</span>
+                  </span>
+                </label>
               </div>
-            )}
 
-            {/* Botão de Envio */}
-            <div className="pt-2 space-y-2">
-              <button
-                type="submit"
-                disabled={!canSubmit}
-                className={`w-full sm:w-auto bg-success text-white font-medium px-8 py-3 rounded-lg hover:bg-hoverSucesso transition ${
-                  !canSubmit ? 'opacity-50 cursor-not-allowed' : ''
-                }`}
-              >
-                {loading ? 'Enviando...' : 'Enviar proposta'}
-              </button>
+              {/* Captcha */}
+              <div className="pt-1 overflow-x-auto">
+                <HCaptcha
+                  ref={captchaRef}
+                  sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+                  reCaptchaCompat={false}
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken(null)}
+                  onError={() => setCaptchaToken(null)}
+                />
+              </div>
 
-              {!canSubmit && !loading && (
-                <p className="text-xs text-textSuave">
-                  Para habilitar o envio, preencha todos os campos obrigatórios,
-                  anexe o arquivo Word, marque as duas declarações e conclua a
-                  verificação de segurança (captcha).
-                </p>
+              {/* Feedback de Status */}
+              {status && (
+                <div
+                  role="alert"
+                  className={`flex items-start gap-3 p-4 rounded-xl text-sm border ${
+                    status.type === 'success'
+                      ? 'bg-green-50 border-green-200 text-green-800'
+                      : 'bg-red-50 border-red-200 text-red-800'
+                  }`}
+                >
+                  {status.type === 'success' ? (
+                    <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  )}
+                  <p>{status.text}</p>
+                </div>
               )}
-            </div>
-          </form>
+
+              {/* Botão de Envio */}
+              <div className="pt-2 space-y-2">
+                <button
+                  type="submit"
+                  disabled={!canSubmit}
+                  className={`w-full sm:w-auto bg-success text-white font-medium px-8 py-3 rounded-lg hover:bg-hoverSucesso transition ${!canSubmit ? 'opacity-50 cursor-not-allowed' : ''}`}
+                >
+                  {loading ? 'Enviando...' : 'Enviar proposta'}
+                </button>
+
+                {!canSubmit && !loading && (
+                  <p className="text-xs text-textSuave">
+                    Para habilitar o envio, preencha todos os campos,anexe o
+                    arquivo Word, marque as duas declarações e conclua a
+                    verificação de segurança (captcha).
+                  </p>
+                )}
+              </div>
+            </form>
+          </>
         )}
       </div>
     </div>

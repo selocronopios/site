@@ -224,9 +224,9 @@ export default function ContatoPage() {
                   Sede Institucional
                 </h2>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  Departamento de História · Faculdade de Filosofia e Ciências
-                  Humanas (FAFICH) — Universidade Federal de Minas Gerais
-                  (UFMG), Belo Horizonte – MG.
+                  Programa de Pós-Graduação em História · Faculdade de Filosofia
+                  e Ciências Humanas (FAFICH) — Universidade Federal de Minas
+                  Gerais (UFMG), Belo Horizonte – MG.
                 </p>
               </div>
             </div>

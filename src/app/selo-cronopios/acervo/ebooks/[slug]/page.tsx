@@ -177,7 +177,7 @@ export default async function EbookPage({
     { label: 'Título', valor: ebook.title },
     ...(ebook.subtitle ? [{ label: 'Subtítulo', valor: ebook.subtitle }] : []),
     ...(ebook.authors.length > 0
-      ? [{ label: 'Autoria / Org.', valor: ebook.authors.join(', ') }]
+      ? [{ label: 'Autoria / Organização', valor: ebook.authors.join(', ') }]
       : []),
     { label: 'Editora', valor: ebook.publisher },
     { label: 'Ano de publicação', valor: String(ebook.year) },

@@ -100,9 +100,9 @@ const pilaresEditoriais = [
     icon: FaGraduationCap,
   },
   {
-    titulo: 'Seleção por Editais',
+    titulo: 'Submissão via Formulário',
     descricao:
-      'Obras avaliadas segundo critérios acadêmicos e editoriais definidos em chamadas públicas divulgadas no portal.',
+      'O envio dos originais ocorre exclusivamente pelo formulário eletrônico disponível no site, seguindo as normas de formatação estabelecidas.',
     icon: FaFileAlt,
   },
 ];
@@ -222,8 +222,8 @@ export default function SeloCronopiosPage() {
                   valorizar a produção científica nacional. A disponibilização
                   gratuita dos e-books amplia o alcance das pesquisas,
                   promovendo a divulgação científica e contribuindo para a
-                  formação crítica e cidadã de leitores dentro e fora da
-                  universidade.
+                  formação crítica e cidadã de leitoras e leitores dentro e fora
+                  da universidade.
                 </p>
 
                 <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -432,10 +432,10 @@ export default function SeloCronopiosPage() {
                 </h2>
 
                 <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-justify">
-                  Os trabalhos publicados pelo Selo Editorial Cronópios são
-                  selecionados por meio de editais previamente divulgados no
-                  portal, de acordo com as normas editoriais e o calendário de
-                  submissões estabelecido.
+                  O envio dos originais ocorrerá exclusivamente pelo formulário
+                  eletrônico disponível no site do Selo. Manuscritos enviados
+                  por outros meios ou fora da formatação exigida não serão
+                  aceitos.
                 </p>
               </div>
 
