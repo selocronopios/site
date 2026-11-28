@@ -160,9 +160,14 @@ export default function Home() {
           <section className="rounded-2xl border border-primary/20 bg-white p-6 sm:p-10 lg:p-12 shadow-sm">
             <div className="max-w-4xl mx-auto text-center space-y-5">
               <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-                <span>Programa de Pós-Graduação em História · PPGH / UFMG</span>
+                <span>
+                  Programa de Pós-Graduação em História • PPGH / UFMG • CNPq
+                  &amp; CENEX
+                </span>
+                {/* <span aria-hidden="true">•</span>
+                <span>PPGH / UFMG</span>
                 <span aria-hidden="true">•</span>
-                <span>CNPq &amp; CENEX</span>
+                <span>CNPq &amp; CENEX</span> */}
               </div>
 
               <h1 className="heading-h1 text-primary leading-tight">

@@ -45,33 +45,40 @@ export default function Footer() {
     <footer className="bg-white border-t border-primary/20 mt-auto">
       <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col lg:flex-row justify-between items-center gap-6">
         {/* Identidade Institucional */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-          <Link href="/" className="shrink-0">
-            <Image
-              src="/logo.png"
-              alt="Logo História Intelectual UFMG"
-              width={180}
-              height={60}
-              className="h-12 w-auto object-contain"
+        <div className="flex flex-col items-center sm:items-start gap-3 text-center sm:text-left">
+          <div className="flex items-center gap-4">
+            <Link href="/" className="shrink-0">
+              <Image
+                src="/logo.png"
+                alt="Logo História Intelectual UFMG"
+                width={180}
+                height={60}
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
+            </Link>
+
+            <span
+              className="h-8 w-px bg-gray-200 shrink-0"
+              aria-hidden="true"
             />
-          </Link>
-          <Link
-            href="https://historia.fafich.ufmg.br/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Programa de Pós-Graduação em História UFMG (abre em nova aba)"
-            className="shrink-0"
-          >
-            <Image
-              src="/programa-de-pos-graduacao-em-historia.webp"
-              alt="Logo Programa de Pós-Graduação em História UFMG"
-              width={180}
-              height={60}
-              className="h-12 w-auto object-contain"
-            />
-          </Link>
-          <div className="hidden sm:block h-8 w-px bg-gray-200" />
-          <p className="text-xs text-gray-500 leading-snug max-w-[230px]">
+
+            <Link
+              href="https://historia.fafich.ufmg.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Programa de Pós-Graduação em História UFMG (abre em nova aba)"
+              className="shrink-0 opacity-90 hover:opacity-100 transition-opacity"
+            >
+              <Image
+                src="/programa-de-pos-graduacao-em-historia.webp"
+                alt="Logo Programa de Pós-Graduação em História UFMG"
+                width={180}
+                height={60}
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
+            </Link>
+          </div>
+          <p className="text-xs text-gray-500 leading-relaxed max-w-xs">
             Programa de Pós-Graduação em História · Universidade Federal de
             Minas Gerais (UFMG)
           </p>

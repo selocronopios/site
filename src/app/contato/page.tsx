@@ -224,26 +224,31 @@ export default function ContatoPage() {
                   Sede Institucional
                 </h2>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  Programa de Pós-Graduação em História · Faculdade de Filosofia
-                  e Ciências Humanas (FAFICH) — Universidade Federal de Minas
-                  Gerais (UFMG), Belo Horizonte – MG.
+                  Programa de Pós-Graduação em História <br />
+                  Faculdade de Filosofia e Ciências Humanas (FAFICH)
+                  <br />
+                  Universidade Federal de Minas Gerais (UFMG), Belo Horizonte –
+                  MG.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-primary/20 bg-primary/[0.03] p-6 shadow-sm flex items-start gap-4">
+            <div className="rounded-2xl border border-primary/20 bg-primary/[0.03] p-6 shadow-sm flex gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-lg">
                 <FaBookOpen aria-hidden="true" />
               </div>
-              <div className="space-y-1.5">
-                <h2 className="font-bold text-base text-gray-900">
-                  Selo Editorial Cronópios
-                </h2>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Para assuntos editoriais, acompanhamento de lançamentos ou
-                  envio de originais, acesse os canais do Selo.
-                </p>
-                <div className="pt-1 flex flex-wrap gap-4">
+              <div className="flex-1 flex flex-col justify-between gap-3">
+                <div className="space-y-1.5">
+                  <h2 className="font-bold text-base text-gray-900">
+                    Selo Editorial Cronópios
+                  </h2>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    Para assuntos editoriais, acompanhamento de lançamentos ou
+                    envio de originais, acesse os canais do Selo.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-4">
                   <Link
                     href="/selo-cronopios#contato"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"

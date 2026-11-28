@@ -424,7 +424,7 @@ export default function SeloCronopiosPage() {
             <aside className="lg:col-span-5 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-0.5 text-xs font-semibold text-gray-700">
-                  Chamadas e Submissões
+                  Submissões
                 </span>
 
                 <h2 className="heading-h2 text-gray-900">
