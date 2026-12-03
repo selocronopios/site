@@ -15,6 +15,7 @@ const links = [
         href: '/selo-cronopios',
         label: 'Sobre o Selo',
       },
+      { label: 'Lançamentos', href: '/selo-cronopios/lancamentos' },
       {
         href: '/selo-cronopios/acervo',
         label: 'Acervo',

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EbookDownloadBox from '@/components/EbookDownloadBox';
 import {
+  formatarDataLancamento,
   getColecaoPorId,
   getEbookPorSlug,
   getEbooks,
@@ -114,6 +115,11 @@ export default async function EbookPage({
         .slice(0, 4)
     : [];
 
+  const emPreLancamento = Boolean(ebook.preLancamento || !ebook.pdf);
+  const dataPrevista = formatarDataLancamento(ebook.publishedAt);
+  let data;
+  if (dataPrevista)
+    data = dataPrevista.charAt(0).toUpperCase() + dataPrevista.slice(1);
   const temConteudoComplementar = Boolean(ebook.authorship || ebook.summary);
   const urlEbook = `${siteUrl}/selo-cronopios/acervo/ebooks/${ebook.slug}`;
 
@@ -180,11 +186,24 @@ export default async function EbookPage({
       ? [{ label: 'Autoria / Organização', valor: ebook.authors.join(', ') }]
       : []),
     { label: 'Editora', valor: ebook.publisher },
-    { label: 'Ano de publicação', valor: String(ebook.year) },
+    {
+      label: ebook.preLancamento
+        ? 'Previsão de publicação'
+        : 'Ano de publicação',
+      valor: ebook.preLancamento && dataPrevista ? data : String(ebook.year),
+    },
     ...(ebook.edition ? [{ label: 'Edição', valor: ebook.edition }] : []),
-    ...(ebook.pages ? [{ label: 'Páginas', valor: `${ebook.pages} p.` }] : []),
+    ...(ebook.pages
+      ? [{ label: 'Páginas', valor: `${ebook.pages} p.` }]
+      : ebook.preLancamento
+        ? [{ label: 'Páginas', valor: 'Em elaboração' }]
+        : []),
     { label: 'Formato', valor: ebook.format },
-    ...(ebook.isbn ? [{ label: 'ISBN', valor: ebook.isbn }] : []),
+    ...(ebook.isbn
+      ? [{ label: 'ISBN', valor: ebook.isbn }]
+      : ebook.preLancamento
+        ? [{ label: 'ISBN', valor: 'Em elaboração' }]
+        : []),
     { label: 'Idioma', valor: 'Português (Brasil)' },
   ];
 
@@ -228,20 +247,36 @@ export default async function EbookPage({
                   )}
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 px-3 py-1 text-xs font-medium text-emerald-800">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-600"
-                    aria-hidden="true"
-                  />
-                  Acesso Aberto · Download Gratuito
-                </div>
+                {emPreLancamento ? (
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-3 py-1 text-xs font-medium text-amber-800">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-amber-600"
+                      aria-hidden="true"
+                    />
+                    Pré-lançamento · Acesso Aberto
+                  </div>
+                ) : (
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 px-3 py-1 text-xs font-medium text-emerald-800">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-emerald-600"
+                      aria-hidden="true"
+                    />
+                    Acesso Aberto · Download Gratuito
+                  </div>
+                )}
               </div>
 
               {/* Coluna de Informações e Download */}
               <div className="flex flex-col justify-between space-y-5 text-left">
                 <div className="space-y-3">
-                  {/* Badge da Coleção */}
-                  <div>
+                  {/* Badges de Status e Coleção */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {ebook.preLancamento && (
+                      <span className="inline-flex items-center rounded-full bg-amber-600 px-3 py-1 text-xs font-semibold tracking-wide text-white">
+                        Pré-lançamento
+                      </span>
+                    )}
+
                     {colecao ? (
                       <Link
                         href={`/selo-cronopios/acervo/${colecao.id}`}
@@ -268,7 +303,7 @@ export default async function EbookPage({
                     )}
                   </div>
 
-                  {/* Autores */}
+                  {/* Autoria */}
                   {ebook.authors.length > 0 && (
                     <p className="text-base font-medium text-gray-800 pt-1">
                       {ebook.authors.join(', ')}
@@ -279,7 +314,13 @@ export default async function EbookPage({
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-gray-500">
                     <span>{ebook.publisher}</span>
                     <span aria-hidden="true">•</span>
-                    <span>{ebook.year}</span>
+                    <span>
+                      {ebook.preLancamento
+                        ? dataPrevista
+                          ? `Previsão: ${dataPrevista}`
+                          : `Previsão: ${ebook.year}`
+                        : ebook.year}
+                    </span>
                     {ebook.pages && (
                       <>
                         <span aria-hidden="true">•</span>
@@ -298,7 +339,7 @@ export default async function EbookPage({
                 {/* Sinopse */}
                 {ebook.description && (
                   <div className="border-t border-gray-100 pt-4">
-                    <p className="heading-text text-gray-700 leading-relaxed text-justify">
+                    <p className="heading-text whitespace-pre-line text-gray-700 leading-relaxed text-justify">
                       {ebook.description}
                     </p>
                   </div>
@@ -321,9 +362,30 @@ export default async function EbookPage({
                   </div>
                 )}
 
-                {/* Área de Download */}
+                {/* Área de Download ou Aviso de Pré-lançamento */}
                 <div className="border-t border-gray-100 pt-5">
-                  <EbookDownloadBox pdfUrl={ebook.pdf} titulo={ebook.title} />
+                  {emPreLancamento ? (
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-4 sm:p-5 text-sm text-amber-900 space-y-1.5">
+                      <p className="font-semibold flex items-center gap-2">
+                        <span
+                          className="h-2 w-2 rounded-full bg-amber-600 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Obra em pré-lançamento</span>
+                      </p>
+                      <p className="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                        O arquivo PDF completo, o ISBN e a ficha catalográfica
+                        estão em fase final de preparação e serão
+                        disponibilizados gratuitamente nesta página{' '}
+                        {dataPrevista
+                          ? `a partir de ${dataPrevista}`
+                          : 'na data de lançamento'}
+                        .
+                      </p>
+                    </div>
+                  ) : (
+                    <EbookDownloadBox pdfUrl={ebook.pdf} titulo={ebook.title} />
+                  )}
                 </div>
               </div>
             </div>

@@ -32,6 +32,8 @@ export interface Ebook {
   pdf: string;
   created_at: string;
   published: boolean;
+  publishedAt?: string;
+  preLancamento: boolean;
 }
 
 const COLECOES_DIR = path.join(process.cwd(), 'src/content/colecoes');
@@ -120,6 +122,7 @@ export function getEbooks(): Ebook[] {
         contador += 1;
       }
       slugsUsados.add(slugFinal);
+
       return {
         id: ebook.id,
         slug: slugFinal,
@@ -142,6 +145,8 @@ export function getEbooks(): Ebook[] {
         pdf: ebook.pdf ?? '',
         created_at: ebook.created_at || '2026-01-01',
         published: ebook.published ?? true,
+        publishedAt: ebook.publishedAt?.trim() || undefined,
+        preLancamento: Boolean(ebook.preLancamento),
       };
     })
     .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
@@ -155,10 +160,6 @@ export function getEbookPorSlug(slug: string): Ebook | undefined {
     (ebook) => ebook.slug === slugNormalizado || ebook.id === slugNormalizado
   );
 }
-
-// export function getEbookPorId(id: string): Ebook | undefined {
-//   return getEbooks().find((ebook) => ebook.id === id);
-// }
 
 export function getEbooksPorColecao(colecaoId: string): Ebook[] {
   return getEbooks().filter((ebook) => ebook.collection === colecaoId);
@@ -174,4 +175,52 @@ export function resumirParaSeo(
   if (limpo.length <= 155) return limpo;
 
   return `${limpo.slice(0, 152).replace(/\s+\S*$/, '')}...`;
+}
+
+export function getLancamentos(limite?: number): Ebook[] {
+  const ebooks = getEbooks();
+
+  const ordenados = [...ebooks].sort((a, b) => {
+    if (a.preLancamento !== b.preLancamento) {
+      return a.preLancamento ? -1 : 1;
+    }
+
+    const anoA = Number(a.year) || 0;
+    const anoB = Number(b.year) || 0;
+
+    if (anoB !== anoA) {
+      return anoB - anoA;
+    }
+
+    if (a.publishedAt && b.publishedAt) {
+      return b.publishedAt.localeCompare(a.publishedAt);
+    }
+    if (b.publishedAt) return 1;
+    if (a.publishedAt) return -1;
+
+    return (b.created_at || '').localeCompare(a.created_at || '');
+  });
+
+  return typeof limite === 'number' ? ordenados.slice(0, limite) : ordenados;
+}
+
+export function formatarDataLancamento(dataIso?: string): string | null {
+  if (!dataIso) return null;
+
+  const match = dataIso.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+
+  const [, ano, mes, dia] = match;
+  const dataLocal = new Date(Number(ano), Number(mes) - 1, Number(dia));
+
+  if (Number.isNaN(dataLocal.getTime())) return null;
+
+  const formatada = new Intl.DateTimeFormat('pt-BR', {
+    // day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  }).format(dataLocal);
+
+  return formatada;
+  // Resultado: "Dezembro de 2026"
 }

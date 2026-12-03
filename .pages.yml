@@ -141,3 +141,14 @@ content:
         label: Publicado no site?
         type: boolean
         default: true
+      - name: publishedAt
+        label: Data de Lançamento
+        type: date
+        description: Define a ordem de destaque entre e-books lançados no mesmo ano.
+        options:
+          format: yyyy-MM-dd
+      - name: preLancamento
+        label: Em pré-lançamento
+        type: boolean
+        default: false
+        description: Marque esta opção enquanto o PDF, ISBN ou ficha catalográfica ainda estiverem em elaboração.

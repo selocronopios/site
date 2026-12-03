@@ -17,6 +17,7 @@ import {
 } from 'react-icons/fa';
 import CopiarEmailButton from '@/components/CopiarEmailButton';
 import { getColecoesPrincipais, getEbooks } from '@/lib/acervo';
+import VitrineLancamentos from '@/components/VitrineLancamentos';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://historiaintelectualufmg.com.br';
@@ -281,6 +282,8 @@ export default function SeloCronopiosPage() {
               );
             })}
           </section>
+
+          <VitrineLancamentos />
 
           {/* As Seis Coleções */}
           <section

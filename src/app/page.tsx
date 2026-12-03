@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fa';
 import Maintenance from '@/components/Maintenance';
 import { getEbooks } from '@/lib/acervo';
+import VitrineLancamentos from '@/components/VitrineLancamentos';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://historiaintelectualufmg.com.br';
@@ -412,79 +413,11 @@ export default function Home() {
 
           {/* Destaques do Acervo */}
           {ebooksRecentes.length > 0 && (
-            <section
-              aria-labelledby="heading-acervo-home"
-              className="space-y-6"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-3">
-                <div>
-                  <h2
-                    id="heading-acervo-home"
-                    className="heading-h2 text-primary"
-                  >
-                    Publicações Recentes do Selo Cronópios
-                  </h2>
-                  <p className="text-sm text-gray-600 mt-0.5">
-                    Obras acadêmicas em acesso aberto disponíveis para download
-                    gratuito.
-                  </p>
-                </div>
-
-                <Link
-                  href="/selo-cronopios/acervo"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                >
-                  <span>Ver catálogo completo</span>
-                  <FaArrowRight className="text-xs" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {ebooksRecentes.map((livro) => (
-                  <Link
-                    key={livro.slug}
-                    href={`/selo-cronopios/acervo/ebooks/${livro.slug}`}
-                    className="group flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm hover:border-primary/40 hover:shadow-md transition-all h-full"
-                  >
-                    <div className="flex flex-col items-center text-center">
-                      <div className="relative w-36 aspect-[2/3] overflow-hidden rounded-md mb-4 bg-gray-100 border border-gray-200/60 shadow-sm">
-                        {livro.cover ? (
-                          <Image
-                            src={livro.cover}
-                            alt={`Capa do livro ${livro.title}`}
-                            fill
-                            sizes="144px"
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-gray-500">
-                            {livro.title}
-                          </div>
-                        )}
-                      </div>
-
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-primary/80 mb-1 line-clamp-1">
-                        {livro.collectionName}
-                      </span>
-
-                      <h3 className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                        {livro.title}
-                      </h3>
-
-                      {livro.authors.length > 0 && (
-                        <p className="text-xs text-gray-500 mt-1.5 line-clamp-1">
-                          {livro.authors.join(', ')}
-                        </p>
-                      )}
-                    </div>
-
-                    <span className="mt-4 pt-3 border-t border-gray-100 text-center text-xs font-semibold text-primary group-hover:underline">
-                      Acessar obra →
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
+            <VitrineLancamentos
+              limite={3}
+              titulo="Publicações Recentes do Selo Cronópios"
+              subtitulo="Obras acadêmicas em acesso aberto e próximos lançamentos do selo."
+            />
           )}
         </div>
       </div>
