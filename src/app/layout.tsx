@@ -1,22 +1,47 @@
 // src/app/layout.tsx
 
 import type { Metadata } from 'next';
-import { Merriweather, Roboto } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MainWrapper from '@/components/MainWrapper';
 
-const merriweather = Merriweather({
-  subsets: ['latin'],
-  weight: ['400', '700'],
+const merriweather = localFont({
+  src: [
+    {
+      path: './fonts/merriweather-v33-latin-regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './fonts/merriweather-v33-latin-700.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
   variable: '--font-merriweather',
   display: 'swap',
 });
 
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
+const roboto = localFont({
+  src: [
+    {
+      path: './fonts/roboto-v51-latin-regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './fonts/roboto-v51-latin-500.woff2',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: './fonts/roboto-v51-latin-700.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
   variable: '--font-roboto',
   display: 'swap',
 });
