@@ -152,3 +152,66 @@ content:
         type: boolean
         default: false
         description: Marque esta opção enquanto o PDF, ISBN ou ficha catalográfica ainda estiverem em elaboração.
+  - name: verbetes
+    label: Dicionário Biográfico (Verbetes)
+    path: src/content/verbetes
+    type: collection
+    format: json
+    fields:
+      - name: entryTitle
+        label: Entrada Enciclopédica (SOBRENOME, Nome)
+        type: string
+        required: true
+      - name: fullName
+        label: Nome completo (ordem direta)
+        type: string
+        required: true
+      - name: vitalDates
+        label: Local e datas de nascimento/morte
+        type: string
+        description: 'Ex: Alagoa Grande, Paraíba, 05/08/1933 – 12/08/1983'
+      - name: country
+        label: País
+        type: string
+        required: true
+      - name: summaryLine
+        label: Breve identificação (1 linha)
+        type: string
+        description: 'Ex: Sindicalista rural e defensora dos direitos humanos no Brasil.'
+      - name: portrait
+        label: Retrato (opcional)
+        type: image
+      - name: biography
+        label: Texto do verbete
+        type: rich-text
+        required: true
+      - name: works
+        label: Obras da biografada (opcional)
+        type: text
+      - name: sources
+        label: Fontes e Bibliografia (opcional)
+        type: text
+      - name: entryAuthors
+        label: Autor(a) do verbete (SOBRENOME, Nome)
+        type: list
+        field:
+          name: author
+          type: string
+        required: true
+      - name: keywords
+        label: Palavras-chave / Atuação
+        type: list
+        field:
+          name: keyword
+          type: string
+      - name: publishedYear
+        label: Ano de publicação do verbete
+        type: number
+        default: 2027
+      - name: updatedAt
+        label: Última atualização
+        type: date
+      - name: published
+        label: Publicado
+        type: boolean
+        default: true

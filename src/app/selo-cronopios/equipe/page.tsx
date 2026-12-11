@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 interface Colaborador {
   nome: string;
-  funcao: string;
+  // funcao: string;
   instituicao?: string;
 }
 
@@ -53,12 +53,9 @@ const equipeTecnica: Colaborador[] = [
 ];
 
 const equipeComissao: Colaborador[] = [
-  // { nome: 'Nome Sobrenome', funcao: 'Revisão e Normalização', instituicao: 'UFMG' },
-  // {
-  //   nome: 'Beatriz Rosa',
-  //   funcao: 'Faz o que a Carol mandar eu fazer',
-  //   instituicao: 'CAC',
-  // },
+  { nome: 'Carolina Pedro Soares', instituicao: 'UFMG, Brasil' },
+  { nome: 'Caroline Maria Ferreira Drummond', instituicao: 'UFMG, Brasil' },
+  { nome: 'Stella Ferreira Gontijo', instituicao: 'UFMG, Brasil' },
 ];
 
 const conselhoEditorial: Conselheiro[] = [
@@ -66,7 +63,7 @@ const conselhoEditorial: Conselheiro[] = [
     nome: 'Alexandra Pita González',
     instituicao: 'Universidad de Colima, México',
   },
-  { nome: 'Ana Amélia de Melo', instituicao: 'UEC, Brasil' },
+  { nome: 'Ana Amélia de Melo', instituicao: 'UFC, Brasil' },
   { nome: 'Carine Dalmás', instituicao: 'UEMA, Brasil' },
   { nome: 'Carlos Armani', instituicao: 'UFSM, Brasil' },
   { nome: 'Claudio Maíz', instituicao: 'UNCuyo, Argentina' },
@@ -183,6 +180,34 @@ export default function EquipeSeloPage() {
                 </div>
               </section>
 
+              {/* Comissão Editorial */}
+              {equipeComissao.length > 0 && (
+                <section className="bg-white rounded-xl shadow-sm border border-primary/10 p-6 sm:p-8">
+                  <h2 className="heading-h2 text-secondary border-b border-gray-100 pb-3 mb-5">
+                    Coordenação Editorial
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                    {equipeComissao.map((colaborador) => (
+                      <div
+                        key={`${colaborador.nome}`}
+                        // key={`${colaborador.nome}-${colaborador.funcao}`}
+                        className="border-l-2 border-primary/60 pl-3.5"
+                      >
+                        <p className="font-medium text-text">
+                          {colaborador.nome}
+                        </p>
+                        <p className="text-xs sm:text-sm text-textSuave">
+                          {/* {colaborador.funcao} */}
+                          {colaborador.instituicao
+                            ? ` · ${colaborador.instituicao}`
+                            : ''}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {/* Conselho Editorial */}
               <section className="bg-white rounded-xl shadow-sm border border-primary/10 p-6 sm:p-8">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-gray-100 pb-3 mb-6">
@@ -211,32 +236,7 @@ export default function EquipeSeloPage() {
                 </div>
               </section>
 
-              {equipeComissao.length > 0 && (
-                <section className="bg-white rounded-xl shadow-sm border border-primary/10 p-6 sm:p-8">
-                  <h2 className="heading-h2 text-secondary border-b border-gray-100 pb-3 mb-5">
-                    Comissão Editorial
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-                    {equipeComissao.map((colaborador) => (
-                      <div
-                        key={`${colaborador.nome}-${colaborador.funcao}`}
-                        className="border-l-2 border-primary/60 pl-3.5"
-                      >
-                        <p className="font-medium text-text">
-                          {colaborador.nome}
-                        </p>
-                        <p className="text-xs sm:text-sm text-textSuave">
-                          {colaborador.funcao}
-                          {colaborador.instituicao
-                            ? ` · ${colaborador.instituicao}`
-                            : ''}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
+              {/* Os tech */}
               {equipeTecnica.length > 0 && (
                 <section className="bg-white rounded-xl shadow-sm border border-primary/10 p-6 sm:p-8">
                   <h2 className="heading-h2 text-secondary border-b border-gray-100 pb-3 mb-5">
@@ -245,14 +245,14 @@ export default function EquipeSeloPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                     {equipeTecnica.map((colaborador) => (
                       <div
-                        key={`${colaborador.nome}-${colaborador.funcao}`}
+                        // key={`${colaborador.nome}-${colaborador.funcao}`}
                         className="border-l-2 border-primary/60 pl-3.5"
                       >
                         <p className="font-medium text-text">
                           {colaborador.nome}
                         </p>
                         <p className="text-xs sm:text-sm text-textSuave">
-                          {colaborador.funcao}
+                          {/* {colaborador.funcao} */}
                           {colaborador.instituicao
                             ? ` · ${colaborador.instituicao}`
                             : ''}

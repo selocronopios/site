@@ -396,7 +396,7 @@ export default function SeloCronopiosPage() {
                 </span>
 
                 <h2 className="heading-h2 text-gray-900">
-                  Dicionário Biográfico de Mulheres Brasileiras
+                  Dicionário Biográfico de Mulheres Latino-americanas
                 </h2>
 
                 <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-justify">
@@ -404,24 +404,22 @@ export default function SeloCronopiosPage() {
                   <strong className="font-semibold text-gray-900">
                     História Intelectual e Gênero
                   </strong>
-                  , esta subcoleção reúne obras dedicadas a apresentar
-                  trajetórias de mulheres na universidade, na ciência, na
-                  política, nos movimentos sociais e em diversos outros campos
-                  de atuação intelectual e pública.
+                  , esta base digital de acesso aberto reúne verbetes sobre
+                  mulheres na universidade, na ciência, na política, nos
+                  movimentos sociais e em outros espaços da vida intelectual e
+                  pública latino-americana.
                 </p>
               </div>
 
-              {colecaoGenero && (
-                <div>
-                  <Link
-                    href={`/selo-cronopios/acervo/${colecaoGenero.id}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    <span>Acessar História Intelectual e Gênero</span>
-                    <FaArrowRight className="text-xs" aria-hidden="true" />
-                  </Link>
-                </div>
-              )}
+              <div>
+                <Link
+                  href="/selo-cronopios/acervo/dicionario-mulheres"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                >
+                  <span>Acessar o dicionário</span>
+                  <FaArrowRight className="text-xs" aria-hidden="true" />
+                </Link>
+              </div>
             </article>
 
             <aside className="lg:col-span-5 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">

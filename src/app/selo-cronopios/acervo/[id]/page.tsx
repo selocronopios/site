@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import CatalogoGrid from '@/components/CatalogoGrid';
 import {
   getColecaoPorId,
@@ -8,6 +8,11 @@ import {
   getEbooksPorColecao,
   resumirParaSeo,
 } from '@/lib/acervo';
+import {
+  isSubcolecaoDicionario,
+  resolverSubcolecao,
+  ROTA_DICIONARIO,
+} from '@/lib/subcolecoes';
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
@@ -26,13 +31,17 @@ export async function generateMetadata({
 
   const fallback = `Explore os e-books gratuitos da coleção "${colecao.name}" no portal História Intelectual (UFMG). Obras acadêmicas em acesso aberto.`;
   const descricaoSeo = resumirParaSeo(colecao.description, fallback);
-  const urlColecao = `${siteUrl}/selo-cronopios/acervo/${colecao.id}`;
+  const urlColecao = isSubcolecaoDicionario(colecao.id)
+    ? `${siteUrl}${ROTA_DICIONARIO}`
+    : `${siteUrl}/selo-cronopios/acervo/${colecao.id}`;
 
   return {
     title: colecao.name,
     description: descricaoSeo,
     alternates: {
-      canonical: `/selo-cronopios/acervo/${colecao.id}`,
+      canonical: isSubcolecaoDicionario(colecao.id)
+        ? ROTA_DICIONARIO
+        : `/selo-cronopios/acervo/${colecao.id}`,
     },
     openGraph: {
       type: 'website',
@@ -58,6 +67,11 @@ export default async function ColecaoPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+
+  if (isSubcolecaoDicionario(id)) {
+    redirect(ROTA_DICIONARIO);
+  }
+
   const colecao = getColecaoPorId(id);
 
   if (!colecao) {
@@ -86,12 +100,19 @@ export default async function ColecaoPage({
           url: `${siteUrl}/selo-cronopios/acervo/ebooks/${livro.slug}`,
           name: livro.title,
         }))
-      : subcolecoes.map((sub, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          url: `${siteUrl}/selo-cronopios/acervo/${sub.id}`,
-          name: sub.name,
-        }));
+      : subcolecoes.map((sub, index) => {
+          const qtdLivros = todosEbooks.filter(
+            (livro) => livro.collection === sub.id
+          ).length;
+          const { href } = resolverSubcolecao(sub.id, qtdLivros);
+
+          return {
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `${siteUrl}${href}`,
+            name: sub.name,
+          };
+        });
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -171,7 +192,10 @@ export default async function ColecaoPage({
                   (livro) => livro.collection === sub.id
                 ).length;
 
-                if (qtdLivros === 0) {
+                const { total, href, labelContagem, labelAcao } =
+                  resolverSubcolecao(sub.id, qtdLivros);
+
+                if (total === 0) {
                   return (
                     <div
                       key={sub.id}
@@ -199,7 +223,7 @@ export default async function ColecaoPage({
                 return (
                   <Link
                     key={sub.id}
-                    href={`/selo-cronopios/acervo/${sub.id}`}
+                    href={href}
                     className="group flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-sm hover:border-primary/50 hover:shadow transition-colors"
                   >
                     <div className="space-y-2">
@@ -208,7 +232,7 @@ export default async function ColecaoPage({
                           {sub.name}
                         </h3>
                         <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">
-                          {qtdLivros} {qtdLivros === 1 ? 'volume' : 'volumes'}
+                          {labelContagem}
                         </span>
                       </div>
                       {sub.description && (
@@ -219,7 +243,7 @@ export default async function ColecaoPage({
                     </div>
 
                     <span className="mt-4 text-xs font-medium text-primary">
-                      Acessar subcoleção →
+                      {labelAcao}
                     </span>
                   </Link>
                 );

@@ -206,6 +206,20 @@ const membros: Membro[] = [
     lattes: 'https://lattes.cnpq.br/9478845823072762',
     foto: '/membros/StefaneCosta.webp',
   },
+  {
+    nome: 'Rodrigo Varzim Ferrari de Lima ',
+    funcao: 'Graduando em História',
+    titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
+    lattes: 'https://lattes.cnpq.br/6296999142185928',
+    foto: '/membros/RodrigoLima.webp',
+  },
+  {
+    nome: 'Mariana Brescia Cruz ',
+    funcao: 'Doutouranda em História',
+    titulacao: 'Universidade Federal de Minas Gerais (UFMG)',
+    lattes: 'https://lattes.cnpq.br/1557551021095976',
+    foto: '/membros/MarianaBrescia.webp',
+  },
 ];
 
 function IconeLattes() {
