@@ -384,7 +384,12 @@ export default async function EbookPage({
                       </p>
                     </div>
                   ) : (
-                    <EbookDownloadBox pdfUrl={ebook.pdf} titulo={ebook.title} />
+                    <EbookDownloadBox
+                      pdfUrl={ebook.pdf}
+                      titulo={ebook.title}
+                      slug={slug}
+                      colecao={ebook.collection}
+                    />
                   )}
                 </div>
               </div>

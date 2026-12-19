@@ -6,6 +6,10 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MainWrapper from '@/components/MainWrapper';
+import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/next';
+
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 const merriweather = localFont({
   src: [
@@ -106,6 +110,22 @@ export default function RootLayout({
         <Header />
         <MainWrapper>{children}</MainWrapper>
         <Footer />
+        {gtmId && (
+          <>
+            <Script id="google-tag-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+              `}
+            </Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+              strategy="afterInteractive"
+            />
+          </>
+        )}
+        <Analytics />
       </body>
     </html>
   );

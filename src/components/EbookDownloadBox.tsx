@@ -1,17 +1,45 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+  }
+}
 
 interface EbookDownloadBoxProps {
   pdfUrl: string;
   titulo: string;
+  slug?: string;
+  colecao?: string;
 }
 
 export default function EbookDownloadBox({
   pdfUrl,
   titulo,
+  slug,
+  colecao,
 }: EbookDownloadBoxProps) {
   const [aceito, setAceito] = useState(false);
+
+  function handleDownloadClick(e: MouseEvent<HTMLAnchorElement>) {
+    if (!aceito) {
+      e.preventDefault();
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'download_ebook',
+        ebook_slug: slug ?? 'nao-informado',
+        ebook_titulo: titulo,
+        ebook_colecao: colecao ?? 'sem-colecao',
+        arquivo_url: pdfUrl,
+      });
+    }
+  }
 
   return (
     <>
@@ -41,9 +69,7 @@ export default function EbookDownloadBox({
         <a
           href={aceito ? pdfUrl : undefined}
           download={aceito ? `${titulo}.pdf` : undefined}
-          onClick={(e) => {
-            if (!aceito) e.preventDefault();
-          }}
+          onClick={handleDownloadClick}
           aria-disabled={!aceito}
           className={`bg-success text-white heading-h2 w-[300px] h-[40px] rounded-2xl hover:bg-hoverSucesso flex items-center justify-center mx-auto transition ${
             !aceito ? 'opacity-50 cursor-not-allowed' : ''
